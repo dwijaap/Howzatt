@@ -1,0 +1,102 @@
+<html>
+
+<head>
+    <title>Scorecard</title>
+    <link rel="stylesheet" href="base_style.css">
+    <link rel="stylesheet" href="scorecard.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Dots:wght@400..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
+    </style>
+    <link rel="icon" href="logo.png" type="image/png">
+
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo.png" height="65">
+            <a href="#">Howzzat</a>
+        </div>
+        <div class="navbar-right">
+            <a href="setup.html">Home</a>
+            <a href="live.html">Live Score</a>
+            <a href="scorecard.html">Scorecard</a>
+            <a href="summary.html">Summary</a>
+        </div>
+    </header>
+    <h1>Howzzat</h1><br><br>
+    <!-- <p id="batters"></p> -->
+    <div id="mainBod">
+        <p id="runs"></p>
+        <h1>First Inning</h1>
+        <div class="row">
+
+            <div class="column">
+                <h2>Batsmen</h2>
+                <table id="BattersI1">
+                    <thead>
+                        <th>Name</th>
+                        <th>Runs</th>
+                        <th>Balls</th>
+                        <th>Fours</th>
+                        <th>Sixes</th>
+                        <th>Striker Rate</th>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="column">
+                <h2>Bowlers</h2>
+                <table id="BowlersI1">
+                    <thead>
+                        <th>Name</th>
+                        <th>Overs</th>
+                        <th>Maidens</th>
+                        <th>Runs</th>
+                        <th>Wickets</th>
+                        <th>E.R.</th>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+        <h1 id="inning2">Second Inning</h1>
+        <div class="row">
+
+            <div class="column">
+                <h2 id="inning2h1">Batsmen</h2>
+                <table id="BattersI2">
+                    <thead>
+                        <th>Name</th>
+                        <th>Runs</th>
+                        <th>Balls</th>
+                        <th>Fours</th>
+                        <th>Sixes</th>
+                        <th>Striker Rate</th>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="column">
+                <h2 id="inning2h2">Bowlers</h2>
+                <table id="BowlersI2">
+                    <thead>
+                        <th>Name</th>
+                        <th>Overs</th>
+                        <th>Maidens</th>
+                        <th>Runs</th>
+                        <th>Wickets</th>
+                        <th>E.R.</th>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+        <button type="button" onclick="window.open('live.html','_self')">Live</button>
+    </div>
+
+    <script src="score.js"></script>
+</body>
+
+</html>

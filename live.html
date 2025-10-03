@@ -1,0 +1,164 @@
+<html>
+
+<head>
+    <title>Live Score</title>
+    <link rel="stylesheet" href="base_style.css">
+    <link rel="stylesheet" href="live.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Dots:wght@400..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
+    </style>
+    <link rel="icon" href="logo.png" type="image/png">
+
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo.png" height="65">
+            <a href="#">Howzzat</a>
+        </div>
+        <div class="navbar-right">
+            <a href="setup.html">Home</a>
+            <a href="live.html">Live Score</a>
+            <a href="scorecard.html">Scorecard</a>
+            <a href="summary.html">Summary</a>
+        </div>
+    </header>
+    <h1>Howzzat</h1><br><br>
+
+    <div id="mainBod">
+        <h1 id="INN"></h1>
+        <p><span id="team1"></span>&emsp;<span id="stat1"></span>&emsp; vs &emsp;<span id="team2"></span>&emsp;<span id="stat2"></span></p>
+        <p id="runRate"></p>
+        <form>
+            <div id="liveGame">
+                <button type="button" id="0runs" onclick="addRuns(0)">0 Runs</button>
+                <button type="button" id="1runs" onclick="addRuns(1)">1 Run</button>
+                <button type="button" id="2runs" onclick="addRuns(2)">2 Runs</button>
+                <button type="button" id="3runs" onclick="addRuns(3)">3 Runs</button>
+                <button type="button" id="4runs" onclick="addRuns(4)">4 Runs</button>
+                <button type="button" id="5runs" onclick="addRuns(6)">6 Runs</button>
+                <br>
+                <button type="button" value="wik" onclick="wicket(0)">Wicket</button>
+                <button type="button" value="wide" onclick="wide()">Wide</button>
+                <button type="button" value="noBall" onclick="noBall()">No Ball</button>
+                <button type="button" value="bye" onclick="bye(0)">Bye</button>
+                <input type="number" id="byeRuns" max="6" min="0">
+                <button type="button" value="leg-bye" onclick="bye(1)">Leg-Bye</button>
+                <input type="number" id="leg-byeRuns" max="6" min="0">
+                <button type="button" value="runout" onclick="wicket(-1)">Run Out</button>
+                <input type="number" id="runOutruns" max="6" min="0">
+                <br>
+                
+            </div>
+
+            <div hidden="true" id="newBatter">
+                <label for="newBatterName">Enter new Batter</label>
+                <input type="text" name="newbat" id="newBatterName">
+                <button type="button" value="Enter" onclick="newBatterAdd()">Enter</button>
+            </div>
+
+            <div id="initialBatters" hidden="true">
+                <p>Enter openers : </p>
+                <label for="opener1">Striker end:</label>
+                <input type="text" name="1stbatter" id="opener1">
+                <label for="opener2">Non-Striker end:</label>
+                <input type="text" name="2ndbatter" id="opener2">
+                <button type="button" onclick="initialBatters()">Enter</button>
+            </div>
+
+            <div id="NewBowlers" hidden="true">
+                <label for="newBowler">Enter Bowler Name:</label>
+                <input type="text" name="newBowler" id="newBowler">
+                <button type="button" onclick="addBowler()">Enter</button>
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="column">
+                <h1><span id="tbat"></span> Batting</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Runs</th>
+                            <th>Balls</th>
+                            <th>4s</th>
+                            <th>6s</th>
+                            <th>Strike Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="batter1" onclick="selectedCommentary(1,'batter1')"></td>
+                            <td id="run1"></td>
+                            <td id="ball1"></td>
+                            <td id="4s1"></td>
+                            <td id="6s1"></td>
+                            <td id="SR1"></td>
+                        </tr>
+                        <tr>
+                            <td id="batter2" onclick="selectedCommentary(1,'batter2')"></td>
+                            <td id="run2"></td>
+                            <td id="ball2"></td>
+                            <td id="4s2"></td>
+                            <td id="6s2"></td>
+                            <td id="SR2"></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="column">
+                <h1><span id="tball"></span> Bowling</h1>
+                <table>
+                    <thead>
+                        <tr style="border: 10px solid;">
+                            <th>Name</th>
+                            <th>Overs</th>
+                            <th>Maidens</th>
+                            <th>Runs</th>
+                            <th>Wickets</th>
+                            <th>Econ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="bowler" onclick="selectedCommentary(0,'bowler')"></td>
+                            <td id="overs"></td>
+                            <td id="maiden"></td>
+                            <td id="runs"></td>
+                            <td id="wickets"></td>
+                            <td id="er"></td>
+                        </tr>
+                        <tr>
+                            <td id="prevbowler" onclick="selectedCommentary(0,'prevbowler')"></td>
+                            <td id="prevovers"></td>
+                            <td id="prevmaiden"></td>
+                            <td id="prevruns"></td>
+                            <td id="prevwickets"></td>
+                            <td id="prever"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        <p id="Extra"></p>
+        <br>
+        <button type="button" onclick="window.open('scorecard.html','_self')"> Scorecard</button>
+        <h1>Commentary:</h1>
+        <p id="commentary"></p>
+    </div>
+
+    <h1 class="flash" id="freeHit">FREE HIT!</h1>
+    <h1 class="flash" id="FOUR">FOUR!</h1>
+    <h1 class="flash" id="SIX">SIX!</h1>
+    <h1 class="flash" id="WICKET">WICKET!</h1>
+
+    <script src="score.js"></script>
+</body>
+
+
+</html>

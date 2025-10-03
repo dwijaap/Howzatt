@@ -1,0 +1,39 @@
+<html>
+
+<head>
+    <title>Summary</title>
+    <link rel="stylesheet" href="base_style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Dots:wght@400..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
+    </style>
+    <link rel="icon" href="logo.png" type="image/png">
+
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-left">
+            <img src="logo.png" height="65">
+            <a href="#">Howzzat</a>
+        </div>
+        <div class="navbar-right">
+            <a href="setup.html">Home</a>
+            <a href="live.html">Live Score</a>
+            <a href="scorecard.html">Scorecard</a>
+            <a href="summary.html">Summary</a>
+        </div>
+    </header>
+    <h1>Howzzat</h1><br><br>
+    <div id="mainBod">
+        <div id="winner"></div>
+        <form>
+            <button type="button" id="resetM" onclick="resetMatch()">Reset</button>
+        </form>
+    </div>
+
+    <script src="score.js"></script>
+
+</body>
+
+</html>

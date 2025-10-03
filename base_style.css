@@ -1,0 +1,201 @@
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity : 1;
+    }
+}
+body {
+    background-color: rgb(0, 0, 25);
+    color: rgb(255, 192, 169);
+    font-family: "Edu AU VIC WA NT Dots", cursive;
+    font-style: normal;
+    font-weight: bolder;
+    padding-left: 10px;
+    animation: fadeIn 3s 1;
+}
+
+h1 {
+    font-family: "Shrikhand", serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 25px;
+}
+h2{
+    font-family: "Shrikhand", serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+}
+
+/*navigation bar*/
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    position: fixed;/* Makes the bar fixed relative to the viewport */
+    top: 0;/* Positions the bar at the top of the page */
+    left: 0;/* Positions the bar on the left edge of the page */
+    width: 100%;
+    /* Makes the bar span the full width of the viewport */
+    background-color: rgb(30, 30, 50);/* Optional: Add a background color */
+    color: white;/* Optional: Set text color */
+    padding: 10px;/* Optional: Add some padding */
+    z-index: 100;/* Optional: Ensure the bar stays above other content */
+}
+
+.navbar-left{
+    font-family: "Shrikhand", serif;
+    font-weight: normal;
+    font-size:40px;
+    padding-left:10px;
+    display: flex;
+    color: rgb(255, 192, 169);
+}
+
+@keyframes flicker {
+    /* Initial state of animation */
+    0%, 
+    /* Final state of animation */
+    100% { 
+        text-shadow: 
+            0 -1px 3px #fff, /* Innermost layer - intense heat (white) */
+            0 -2px 6px #FF3, /* Second layer - core of flame (yellow) */
+            0 -6px 12px #F90, /* Middle layer - body of flame (orange) */
+            0 -10px 20px #C33; /* Outermost layer - edges of flame (red) */
+    }
+    /* Middle state of animation */
+    50% { 
+        text-shadow: 
+            0 -2px 6px #fff, /* Innermost layer - intense heat (white) */
+            0 -4px 12px #FF3, /* Second layer - core of flame (yellow) */
+            0 -8px 16px #F90, /* Middle layer - body of flame (orange) */
+            0 -12px 24px #C33; /* Outermost layer - edges of flame (red) */
+    }
+}
+
+
+.navbar-left a:hover{
+    animation: flicker 1.5s infinite;
+    color: rgb(0, 0, 25);
+}
+
+
+.navbar-right{
+    font-family: "Shrikhand", serif;
+    margin-right: 20px;
+    display: flex;
+    gap:10px;
+    font-weight: lighter;
+    font-size: 20px;
+    align-items: center;
+}
+
+@keyframes navGlow {
+    0%,
+    100%{
+        text-shadow: 
+        0px 0px 50px rgb(0,0,25),
+        0px 0px 10px rgb(255, 192, 169);
+    }
+    50%{
+        text-shadow: 
+        0px 0px 40px rgb(0,0,25),
+        0px 0px 7px rgb(255, 192, 169);
+    }
+}
+
+.navbar-right a:hover{
+    animation: navGlow 1.5s infinite;
+}
+
+a {
+    color: rgb(255, 192, 169);/* Optional: Set link text color */
+    text-decoration: none;/* Remove underlines */
+    padding: 10px;
+}
+
+/*button*/
+button{
+    border: dashed;
+    border-width: 1px;
+    color: rgb(255, 192, 169);
+    background-color: rgb(30, 30, 50);
+    padding: 5px;
+    padding-right: 20px;
+    padding-left: 20px;
+    border-radius: 10px;
+    font-family: "Edu AU VIC WA NT Dots", cursive;
+    font-weight: bolder;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+@keyframes buttonGlow {
+    0%,
+    100%{
+        box-shadow: 0px 0px 10px rgb(255, 255, 255),
+        0px 0px 8px rgb(255, 192, 169);
+
+    }
+    50%{
+        box-shadow: 0px 0px 7px rgb(255, 255, 255),
+        0px 0px 5px rgb(255, 192, 169);
+
+    }
+}
+button:hover , button:active{
+    background-color: rgb(0, 0, 20);
+    animation: buttonGlow 1.5s infinite;
+}
+button:disabled{
+    opacity: 0.9;
+}
+
+
+/*input*/
+label {
+    /* font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; */
+    font-size: smaller;
+}
+input, select {
+    border: 2px;
+    border-radius: 5px;
+    border-style:groove;
+    border-color: rgb(255, 225, 213);
+    background-color:rgb(216, 216, 255);
+    font-family: "Edu AU VIC WA NT Dots", cursive;
+    color: rgb(0,0,25);   
+    font-weight:bolder; 
+    font-size: small;
+}
+select option{
+    background-color:rgb(216, 216, 255);
+    font-weight:bolder; 
+    font-size: 10px;
+}
+select option:active{
+    background-color: rgb(0,0,25);
+}
+
+/*table*/
+table{
+    border-bottom: 3px solid rgb(255, 225, 213);
+    border-top: 3px solid rgb(255, 225, 213);
+    text-align: left;
+}
+th{
+    border-bottom: 3px solid rgb(255, 225, 213);
+    padding: 10px;
+    background-color: rgb(37, 37, 47);
+}
+td{
+    border-bottom: 1px dotted rgb(255, 225, 213);
+    border-top: 1px dotted rgb(255, 225, 213);
+    padding: 5px;
+}
+/* tr:nth-child(odd){
+    background-color: rgb(37, 37, 47);
+} */
+
